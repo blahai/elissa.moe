@@ -26,10 +26,20 @@ const paths = nixPaths.split("\n").filter(Boolean);
     word-break: break-all;
   }
 
-  .scroll-container {
-    animation: scroll 120s linear infinite;
-    min-height: 200vh;
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-container {
+      animation: scroll 120s linear infinite;
+      min-height: 200vh;
+    }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-container {
+      animation: none;
+    }
+  }
+
 
   @keyframes scroll {
     from {
